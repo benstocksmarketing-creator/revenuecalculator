@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Air ER Revenue Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .calculator-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .value-display {
+            min-width: 120px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .results-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .result-card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .result-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .roi-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .roi-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .roi-item {
+            text-align: center;
+        }
+        
+        .roi-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .roi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>💰 Pure Air ER Revenue Calculator</h1>
+        <p class="subtitle">Adjust the sliders below to see your potential revenue</p>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label for="adSpend">Monthly Ad Spend</label>
+                <div class="input-wrapper">
+                    <input type="range" id="adSpend" min="1000" max="20000" step="500" value="5000">
+                    <span class="value-display" id="adSpendValue">$5,000</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="costPerLead">Cost Per Lead</label>
+                <div class="input-wrapper">
+                    <input type="range" id="costPerLead" min="10" max="200" step="5" value="75">
+                    <span class="value-display" id="costPerLeadValue">$75</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="closeRate">Close Rate (%)</label>
+                <div class="input-wrapper">
+                    <input type="range" id="closeRate" min="5" max="50" step="1" value="20">
+                    <span class="value-display" id="closeRateValue">20%</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="avgJobValue">Average Job Value</label>
+                <div class="input-wrapper">
+                    <input type="range" id="avgJobValue" min="500" max="10000" step="250" value="3000">
+                    <span class="value-display" id="avgJobValueValue">$3,000</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2 style="text-align: center; margin-bottom: 10px;">📊 Your Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-label">Leads/Month</div>
+                    <div class="result-value" id="totalLeads">67</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Jobs/Month</div>
+                    <div class="result-value" id="totalJobs">13</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Monthly Revenue</div>
+                    <div class="result-value" id="monthlyRevenue">$40,000</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Annual Revenue</div>
+                    <div class="result-value" id="annualRevenue">$480,000</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="roi-section">
+            <div class="roi-title">💡 Return on Investment</div>
+            <div class="roi-grid">
+                <div class="roi-item">
+                    <div class="roi-label">Monthly Profit</div>
+                    <div class="roi-value" id="monthlyProfit">$35,000</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-label">Annual Profit</div>
+                    <div class="roi-value" id="annualProfit">$420,000</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-label">ROI</div>
+                    <div class="roi-value" id="roi">8.0x</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-label">ROI %</div>
+                    <div class="roi-value" id="roiPercent">700%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Pure Air Environmental & Restoration</strong></p>
+            <p>Created by Ben Stocks | Meta Ads & Funnel Systems</p>
+        </div>
+    </div>
+    
+    <script>
+        // Get all input elements
+        const adSpendInput = document.getElementById('adSpend');
+        const costPerLeadInput = document.getElementById('costPerLead');
+        const closeRateInput = document.getElementById('closeRate');
+        const avgJobValueInput = document.getElementById('avgJobValue');
+        
+        // Get all display elements
+        const adSpendValue = document.getElementById('adSpendValue');
+        const costPerLeadValue = document.getElementById('costPerLeadValue');
+        const closeRateValue = document.getElementById('closeRateValue');
+        const avgJobValueValue = document.getElementById('avgJobValueValue');
+        
+        const totalLeads = document.getElementById('totalLeads');
+        const totalJobs = document.getElementById('totalJobs');
+        const monthlyRevenue = document.getElementById('monthlyRevenue');
+        const annualRevenue = document.getElementById('annualRevenue');
+        const monthlyProfit = document.getElementById('monthlyProfit');
+        const annualProfit = document.getElementById('annualProfit');
+        const roi = document.getElementById('roi');
+        const roiPercent = document.getElementById('roiPercent');
+        
+        // Format currency
+        function formatCurrency(value) {
+            return '$' + value.toLocaleString('en-US');
+        }
+        
+        // Calculate and update results
+        function calculate() {
+            const adSpend = parseFloat(adSpendInput.value);
+            const costPerLead = parseFloat(costPerLeadInput.value);
+            const closeRate = parseFloat(closeRateInput.value) / 100;
+            const avgJobValue = parseFloat(avgJobValueInput.value);
+            
+            // Update input displays
+            adSpendValue.textContent = formatCurrency(adSpend);
+            costPerLeadValue.textContent = formatCurrency(costPerLead);
+            closeRateValue.textContent = (closeRate * 100).toFixed(0) + '%';
+            avgJobValueValue.textContent = formatCurrency(avgJobValue);
+            
+            // Calculate results
+            const leads = Math.floor(adSpend / costPerLead);
+            const jobs = Math.floor(leads * closeRate);
+            const monthRev = jobs * avgJobValue;
+            const annualRev = monthRev * 12;
+            const monthProf = monthRev - adSpend;
+            const annualProf = monthProf * 12;
+            const roiValue = monthRev / adSpend;
+            const roiPercentValue = ((monthRev - adSpend) / adSpend) * 100;
+            
+            // Update results display
+            totalLeads.textContent = leads;
+            totalJobs.textContent = jobs;
+            monthlyRevenue.textContent = formatCurrency(monthRev);
+            annualRevenue.textContent = formatCurrency(annualRev);
+            monthlyProfit.textContent = formatCurrency(monthProf);
+            annualProfit.textContent = formatCurrency(annualProf);
+            roi.textContent = roiValue.toFixed(1) + 'x';
+            roiPercent.textContent = roiPercentValue.toFixed(0) + '%';
+        }
+        
+        // Add event listeners
+        adSpendInput.addEventListener('input', calculate);
+        costPerLeadInput.addEventListener('input', calculate);
+        closeRateInput.addEventListener('input', calculate);
+        avgJobValueInput.addEventListener('input', calculate);
+        
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
